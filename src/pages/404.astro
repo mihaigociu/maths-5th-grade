@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../shared/paths';
+---
+
+<Base title="Pagina nu există">
+  <div class="container not-found">
+    <h1>Pagina nu există</h1>
+    <p>Poate s-a mutat sau adresa are o greșeală. Pornește de la început:</p>
+    <p><a class="button" href={withBase('')}>Acasă</a></p>
+  </div>
+</Base>
+
+<style>
+  .not-found {
+    padding-top: var(--space-12);
+  }
+</style>

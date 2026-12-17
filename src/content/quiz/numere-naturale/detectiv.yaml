@@ -1,0 +1,38 @@
+questions:
+  - q: "Care este cel mai mare număr de forma {abcde} cu produsul cifrelor 21?"
+    options: ["73 111", "71 113", "11 137", "37 111"]
+    answer: 0
+    why: "21 = 7 · 3, iar restul cifrelor sunt 1. Pentru cel mai mare pui cifrele mari în față: 73 111."
+    stars: 1
+  - q: "De ce în {abcde} cu produsul cifrelor 24 nu poate apărea cifra 0?"
+    options: ["pentru că 0 e par", "pentru că produsul ar fi 0", "pentru că 0 nu e cifră", "poate apărea"]
+    answer: 1
+    why: "Orice înmulțire cu 0 dă 0. Dacă una din cifre ar fi 0, produsul lor ar fi 0, nu 24."
+    stars: 1
+  - q: "Care este cel mai mic număr de forma {abcde} cu produsul cifrelor 24?"
+    options: ["11 146", "11 138", "11 234", "12 113"]
+    answer: 1
+    why: "În față trei de 1. Ultimele două cifre au produsul 24: 3·8 sau 4·6. 38 < 46, deci 11 138."
+    stars: 2
+  - q: "Câte numere pare de forma {71a8b} au b = 3 · a?"
+    options: ["unul", "două", "trei", "patru"]
+    answer: 1
+    why: "a = 0, b = 0 → 71 080; a = 2, b = 6 → 71 286. Pentru a = 1 și a = 3, b e impar; pentru a ≥ 4, b nu mai e cifră."
+    stars: 2
+  - q: "Răsturnatul lui {a23} este {3b5}. Cât fac a și b?"
+    options: ["a = 3, b = 5", "a = 5, b = 2", "a = 2, b = 5", "a = 5, b = 3"]
+    answer: 1
+    why: "Răsturnatul lui {a23} este {32a}. Din {32a} = {3b5}: b = 2 și a = 5. Verificare: 523 răsturnat este 325."
+    stars: 2
+  - q: "Cel mai mic număr impar {abcde}, cu cifre diferite, cu suma cifrelor 20, este:"
+    options: ["10 199", "10 289", "12 359", "10 379"]
+    answer: 1
+    why: "a = 1, b = 0, c nu mai poate fi 0 sau 1, deci c = 2; rămâne d + e = 17 cu e impar: 8 și 9. 10 199 ar avea suma 20, dar cifrele 1 și 9 se repetă."
+    stars: 3
+bonus:
+  - q: "Cel mai mare număr {abc}, cu cifre diferite și nenule, pentru care {abc} > {bca} + {cab}."
+    a: "a mare, b și c mici. 981: 819 + 198 = 1017 > 981, nu merge. 971: 719 + 197 = 916 < 971, merge! Răspuns: 971. (Cel mai mic este 412: 124 + 241 = 365 < 412.)"
+  - q: "Toate numerele {a2017b} în care a și b sunt numere pare consecutive."
+    a: "a ≠ 0 și b = a + 2 să fie cifră: a ∈ {2, 4, 6}. Numerele: 220 174, 420 176, 620 178."
+  - q: "Cel mai mare număr {abcde} cu produsul cifrelor 28."
+    a: "28 = 7 · 4. Cifrele mari în față: 74 111."

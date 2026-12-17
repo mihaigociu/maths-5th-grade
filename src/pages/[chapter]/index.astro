@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import LessonCard from '../../components/LessonCard.astro';
+import { CHAPTERS, type Chapter } from '../../shared/curriculum';
+import { withBase } from '../../shared/paths';
+
+export function getStaticPaths() {
+  return CHAPTERS.filter((c) => c.lessons.length > 0).map((chapter) => ({ params: { chapter: chapter.id }, props: { chapter } }));
+}
+
+const { chapter } = Astro.props as { chapter: Chapter };
+const n = CHAPTERS.indexOf(chapter) + 1;
+---
+
+<Base title={chapter.title} description={chapter.blurb.replace(/[{}]/g, '')}>
+  <div class="container">
+    <header class="head" style={`--accent: ${chapter.accent}`}>
+      <p class="kicker"><a href={withBase('')}>Capitole</a> · capitolul {n}</p>
+      <h1>{chapter.title}</h1>
+      <p class="sub">Lecțiile sunt în ordine: fiecare se sprijină pe cea dinainte. Stelele arată cât de grea este fiecare lecție.</p>
+    </header>
+    <ol class="grid">
+      {
+        chapter.lessons.map((lesson, i) => (
+          <li>
+            <LessonCard chapterId={chapter.id} lesson={lesson} n={i + 1} />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-block: var(--space-8) var(--space-4);
+  }
+
+  .kicker {
+    margin: 0;
+    color: var(--brand);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .kicker a {
+    color: inherit;
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    color: var(--accent);
+  }
+
+  .sub {
+    color: var(--ink-2);
+  }
+
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .grid li {
+    display: flex;
+  }
+
+  .grid li > :global(*) {
+    flex: 1;
+  }
+</style>

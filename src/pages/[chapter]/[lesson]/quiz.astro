@@ -1,0 +1,35 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import LessonNav from '../../../components/LessonNav.astro';
+import Quiz from '../../../ui/Quiz.svelte';
+import { findLesson, lessonPaths } from '../../../shared/curriculum';
+import { plain } from '../../../ui/rich';
+
+export const getStaticPaths = lessonPaths;
+
+const { chapter: chapterId, lesson: lessonId } = Astro.params as { chapter: string; lesson: string };
+const { chapter, lesson, index } = findLesson(chapterId, lessonId);
+const id = `${chapter.id}/${lesson.id}`;
+const entry = await getEntry('quiz', id);
+if (!entry) throw new Error(`Missing quiz: ${id}`);
+const { questions, bonus } = entry.data;
+---
+
+<Base title={`Test · ${plain(lesson.title)}`}>
+  <div class="container narrow">
+    <LessonNav chapter={chapter} lesson={lesson} index={index} current="quiz" />
+    <p class="intro">{questions.length} întrebări. Alege un răspuns și apasă „Verifică”.</p>
+    <Quiz client:load questions={questions} bonus={bonus} storageKey={id} />
+  </div>
+</Base>
+
+<style>
+  .narrow {
+    max-width: 46rem;
+  }
+
+  .intro {
+    color: var(--ink-2);
+  }
+</style>

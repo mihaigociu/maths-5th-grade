@@ -1,0 +1,36 @@
+questions:
+  - q: "Ce semn pui: 999 … 1001?"
+    options: ["<", "=", ">", "nu se poate compara"]
+    answer: 0
+    why: "999 are 3 cifre, 1001 are 4. Numărul cu mai multe cifre este mai mare, deci 999 < 1001."
+    stars: 1
+  - q: "Care șir este ordonat crescător?"
+    options: ["8259, 8243, 8199", "8199, 8259, 8243", "8199, 8243, 8259", "8243, 8199, 8259"]
+    answer: 2
+    why: "Crescător = de la mic la mare. Toate încep cu 8; a doua cifră: 1 < 2, deci 8199 e primul; apoi 8243 < 8259 (a treia cifră 4 < 5)."
+    stars: 1
+  - q: "Cât este 5449 rotunjit la sute?"
+    options: ["5000", "5400", "5450", "5500"]
+    answer: 1
+    why: "Ne uităm la cifra zecilor: 4. 4 < 5, deci rotunjim în jos: 5400. Atenție, nu rotunjim „în lanț” (întâi la zeci, apoi la sute)!"
+    stars: 2
+  - q: "Cât este 61 995 rotunjit la zeci?"
+    options: ["61 990", "62 000", "61 900", "62 995"]
+    answer: 1
+    why: "Cifra unităților este 5, deci rotunjim în sus: 61 995 + 5 = 62 000. Zecile trec peste 9 și „împing” și sutele, și miile."
+    stars: 2
+  - q: "Rotunjit la sute, {5aa9} devine {5a00}. Ce valori poate lua a?"
+    options: ["doar 0", "0, 1, 2, 3, 4", "5, 6, 7, 8, 9", "orice cifră"]
+    answer: 1
+    why: "Cifra sutelor rămâne a numai când rotunjim în jos, adică atunci când cifra zecilor (tot a) este mai mică decât 5."
+    stars: 3
+  - q: "Care este cel mai mic număr natural care, rotunjit la sute, dă 1500?"
+    options: ["1449", "1450", "1500", "1451"]
+    answer: 1
+    why: "La sute, numerele de la 1450 la 1549 se rotunjesc la 1500. 1449 se rotunjește la 1400. Cel mai mic este 1450."
+    stars: 3
+bonus:
+  - q: "Scrie numerele naturale cuprinse între 8199 și 8259 care au cifra zecilor 4 și cifra unităților 3."
+    a: "Numerele sunt de forma 8_43, între 8199 și 8259: doar 8243."
+  - q: "Câte numere de 4 cifre se rotunjesc la 5000, când rotunjim la mii?"
+    a: "De la 4500 la 5499: 5499 − 4500 + 1 = 1000 de numere."

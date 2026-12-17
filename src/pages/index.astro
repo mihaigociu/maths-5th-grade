@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+import Rich from '../components/Rich.astro';
+import HeroNumber from '../ui/HeroNumber.svelte';
+import { CHAPTERS } from '../shared/curriculum';
+import { withBase } from '../shared/paths';
+
+const first = CHAPTERS[0]!;
+---
+
+<Base>
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <h1>Matematica de clasa a V-a, interactivă</h1>
+        <p>
+          Fiecare lecție are o parte în care te joci, teoria explicată pe înțeles și un test scurt. Încearcă, greșește,
+          mai încearcă.
+        </p>
+        <p><a class="button" href={withBase(`${first.id}/${first.lessons[0]!.id}`)}>Începe cu prima lecție →</a></p>
+      </div>
+      <div class="hero__art">
+        <HeroNumber client:visible />
+      </div>
+    </div>
+  </section>
+
+  <section class="container" aria-labelledby="chapters">
+    <h2 id="chapters">Capitole</h2>
+    <p class="sub">Le construim pe rând, în ordinea de la școală.</p>
+    <ol class="chapters">
+      {
+        CHAPTERS.map((c, i) => {
+          const ready = c.lessons.length > 0;
+          const Tag = ready ? 'a' : 'div';
+          return (
+            <li>
+              <Tag class:list={['chapter', { soon: !ready }]} href={ready ? withBase(c.id) : undefined} style={`--accent: ${c.accent}`}>
+                <span class="chapter__n">{i + 1}</span>
+                <div>
+                  <h3>{c.title}</h3>
+                  <p>
+                    <Rich text={c.blurb} />
+                  </p>
+                  <p class="chapter__meta">{ready ? `${c.lessons.length} lecții` : 'în curând'}</p>
+                </div>
+              </Tag>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  <section class="container colours" aria-labelledby="colours">
+    <h2 id="colours">Culorile sunt mereu aceleași</h2>
+    <p>
+      Peste tot pe site: <span class="c-u">unitățile</span> sunt portocalii, <span class="c-z">zecile</span> verzi,
+      <span class="c-s">sutele</span> albastre, iar <span class="c-m">miile</span> mov.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: var(--space-8);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 48rem) {
+    .hero__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+  }
+
+  .hero__text p {
+    font-size: var(--text-lg);
+    color: var(--ink-2);
+    max-width: 38ch;
+  }
+
+  .hero__art {
+    min-height: 220px;
+    display: grid;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  .sub {
+    color: var(--ink-2);
+  }
+
+  .chapters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
+  }
+
+  .chapters li {
+    display: flex;
+  }
+
+  .chapter {
+    flex: 1;
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow);
+    border-left: 6px solid var(--accent);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  a.chapter:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .chapter.soon {
+    opacity: 0.6;
+    box-shadow: none;
+    border: 2px dashed var(--border);
+    border-left: 6px solid var(--accent);
+  }
+
+  .chapter__n {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--text-lg);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    color: var(--accent);
+    margin-bottom: var(--space-1);
+  }
+
+  .chapter p {
+    margin: 0 0 var(--space-2);
+    color: var(--ink-2);
+  }
+
+  .chapter__meta {
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+
+  .colours {
+    margin-top: var(--space-12);
+  }
+</style>

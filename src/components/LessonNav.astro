@@ -1,0 +1,92 @@
+---
+// Breadcrumb, lesson title, and tabs between the lesson and its quiz.
+import Rich from './Rich.astro';
+import { withBase } from '../shared/paths';
+import type { Chapter, Lesson } from '../shared/curriculum';
+
+interface Props {
+  chapter: Chapter;
+  lesson: Lesson;
+  index: number;
+  current: 'lesson' | 'quiz';
+}
+
+const { chapter, lesson, index, current } = Astro.props;
+const base = `${chapter.id}/${lesson.id}`;
+const tabs = [
+  { id: 'lesson', href: withBase(base), label: 'Lecția' },
+  { id: 'quiz', href: withBase(`${base}/quiz`), label: 'Test' },
+];
+---
+
+<header class="lesson-head">
+  <div>
+    <p class="kicker">
+      <a href={withBase(chapter.id)}>{chapter.title}</a> · lecția {index + 1}
+    </p>
+    <h1><Rich text={lesson.title} /></h1>
+  </div>
+  <nav aria-label="Secțiuni">
+    {
+      tabs.map((tab) => (
+        <a href={tab.href} aria-current={tab.id === current ? 'page' : undefined}>
+          {tab.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<style>
+  .lesson-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-6) var(--space-4);
+  }
+
+  .kicker {
+    margin: 0;
+    color: var(--brand);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .kicker a {
+    color: inherit;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+
+  nav {
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border-radius: 999px;
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(var(--touch) - 8px);
+    padding-inline: var(--space-4);
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  nav a[aria-current='page'] {
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+</style>

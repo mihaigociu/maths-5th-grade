@@ -1,0 +1,36 @@
+questions:
+  - q: "Care este predecesorul lui 1000?"
+    options: ["1001", "999", "100", "990"]
+    answer: 1
+    why: "Predecesorul este numărul de chiar dinainte, cu 1 mai mic: 1000 − 1 = 999."
+    stars: 1
+  - q: "Ce număr nu are predecesor în ℕ?"
+    options: ["1", "0", "10", "orice număr are predecesor"]
+    answer: 1
+    why: "0 este primul număr natural. Înaintea lui nu mai e niciun număr natural."
+    stars: 1
+  - q: "Ce înseamnă A(7)?"
+    options: ["A este al 7-lea punct", "A are coordonata 7", "A este la 7 cm de axă", "A este 7"]
+    answer: 1
+    why: "A(7) se citește „punctul A de coordonată 7”: A este la 7 unități de măsură la dreapta originii."
+    stars: 1
+  - q: "Care sunt trei numere impare consecutive?"
+    options: ["5, 6, 7", "5, 7, 9", "5, 9, 13", "4, 6, 8"]
+    answer: 1
+    why: "Numerele impare consecutive cresc din 2 în 2: a, a + 2, a + 4, cu a impar. 5, 7, 9."
+    stars: 2
+  - q: "Pe o axă, unitatea de măsură corespunde lui 10. Punctul M este la a patra gradație după O. Care este coordonata lui M?"
+    options: ["4", "14", "40", "400"]
+    answer: 2
+    why: "Fiecare gradație valorează 10, deci 4 gradații înseamnă 4 · 10 = 40."
+    stars: 2
+  - q: "Suma a trei numere naturale consecutive este 33. Care este cel din mijloc?"
+    options: ["10", "11", "12", "13"]
+    answer: 1
+    why: "Dacă cel din mijloc este n, numerele sunt n − 1, n, n + 1, iar suma lor este 3 · n. 3 · n = 33, deci n = 11: 10 + 11 + 12 = 33."
+    stars: 3
+bonus:
+  - q: "Reprezintă pe axă numerele 7, 8, 10, 13, 17, 20 (exercițiul 6 din caiet). Care sunt mai apropiate între ele: 7 și 8 sau 17 și 20?"
+    a: "7 și 8 sunt consecutive, la o unitate de măsură distanță. Între 17 și 20 sunt 3 unități. Distanța pe axă dintre două numere este diferența lor."
+  - q: "Ce număr este la jumătatea drumului dintre A(4) și B(18)?"
+    a: "Distanța AB este 18 − 4 = 14 unități. Jumătate înseamnă 7 unități de la A: 4 + 7 = 11."

@@ -1,0 +1,36 @@
+questions:
+  - q: "Care este forma generală a numărului {abc}?"
+    options: ["a + b + c", "a · b · c", "100 · a + 10 · b + c", "100 · c + 10 · b + a"]
+    answer: 2
+    why: "a este cifra sutelor, b a zecilor, c a unităților: {abc} = 100·a + 10·b + c. Bara de deasupra ne spune că e un număr, nu o înmulțire."
+    stars: 1
+  - q: "Ce număr este 1000 · 5 + 100 · 0 + 10 · 7 + 3?"
+    options: ["573", "5073", "5703", "50 073"]
+    answer: 1
+    why: "5 mii, 0 sute, 7 zeci, 3 unități: 5073. Cifra 0 ține locul sutelor, care lipsesc."
+    stars: 1
+  - q: "320 = 3 · 100 + 2 · 10 + … ?"
+    options: ["0", "2", "20", "32"]
+    answer: 0
+    why: "Cifra unităților lui 320 este 0, deci ultimul termen este 0."
+    stars: 1
+  - q: "Care este răsturnatul lui 4106?"
+    options: ["6014", "6104", "4601", "1406"]
+    answer: 0
+    why: "Citim cifrele de la coadă la cap: 6, 0, 1, 4 → 6014."
+    stars: 1
+  - q: "Cât face {ab} + {ba} pentru a = 3 și b = 8?"
+    options: ["11", "110", "121", "111"]
+    answer: 2
+    why: "38 + 83 = 121. Sau din forma generală: {ab} + {ba} = 11 · (a + b) = 11 · 11 = 121."
+    stars: 2
+  - q: "Un număr are 5 sute, 0 zeci și 12 unități. Ce număr este?"
+    options: ["5012", "512", "50 012", "5120"]
+    answer: 1
+    why: "5 · 100 + 0 · 10 + 12 = 500 + 12 = 512. Cele 12 unități înseamnă de fapt 1 zece și 2 unități."
+    stars: 3
+bonus:
+  - q: "Arată că {abc} − {cba} se împarte la 99 (pentru a > c)."
+    a: "{abc} − {cba} = (100a + 10b + c) − (100c + 10b + a) = 99a − 99c = 99 · (a − c). Exemplu: 523 − 325 = 198 = 99 · 2."
+  - q: "Află numerele {ab} pentru care {ab} + {ba} = 132."
+    a: "11 · (a + b) = 132, deci a + b = 12. Cifre nenule cu suma 12: 39, 48, 57, 66, 75, 84, 93."

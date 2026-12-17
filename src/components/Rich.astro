@@ -1,0 +1,10 @@
+---
+// Text with `{abc}` drawn as a number with a bar on top.
+import { rich } from '../ui/rich';
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<Fragment set:html={rich(text)} />

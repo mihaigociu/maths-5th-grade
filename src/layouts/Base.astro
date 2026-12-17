@@ -1,0 +1,135 @@
+---
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '../styles/global.css';
+import { PHYSICS_URL, SCHOOL_URL, TRIG_URL } from '../shared/curriculum';
+import { withBase } from '../shared/paths';
+
+interface Props {
+  /** Page title; the site name is appended. Omit on the home page. */
+  title?: string;
+  description?: string;
+}
+
+const SITE = 'Matematică în joacă';
+const DESCRIPTION =
+  'Lecții interactive de matematică pentru clasa a V-a: numere naturale, forma generală, axa numerelor, rotunjire și probleme cu cifre necunoscute. Fără instalare.';
+const { title, description = DESCRIPTION } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE}` : `${SITE} · clasa a V-a`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#3d44c8" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Sari la conținut</a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-logo" href={withBase('')}>
+          <img src={withBase('favicon.svg')} alt="" width="36" height="36" />
+          <span>{SITE}</span>
+        </a>
+        <span class="grade">clasa a V-a</span>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p><a class="school-link" href={SCHOOL_URL}>Un proiect al Școlii Teofil</a></p>
+        <p><a href={PHYSICS_URL}>Fizica în joacă</a> · <a href={TRIG_URL}>Trigonometrie în joacă</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    background: var(--surface-raised);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 4rem;
+  }
+
+  .site-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--touch);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  @media (max-width: 26rem) {
+    .site-logo {
+      font-size: var(--text-base);
+      gap: var(--space-2);
+    }
+  }
+
+  .site-logo span {
+    white-space: nowrap;
+  }
+
+  .site-logo img {
+    border-radius: var(--radius-sm);
+  }
+
+  .grade {
+    padding: var(--space-1) var(--space-3);
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+
+  .site-footer {
+    margin-top: var(--space-12);
+    border-top: 1px solid var(--border);
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-6);
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  .school-link {
+    font-weight: 700;
+    color: var(--ink);
+  }
+</style>

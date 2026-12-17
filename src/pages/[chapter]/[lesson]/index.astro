@@ -1,0 +1,83 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import LessonNav from '../../../components/LessonNav.astro';
+import Rich from '../../../components/Rich.astro';
+import Clase from '../../../labs/clase/Clase.svelte';
+import FormaGenerala from '../../../labs/forma-generala/FormaGenerala.svelte';
+import Axa from '../../../labs/axa/Axa.svelte';
+import Rotunjire from '../../../labs/comparare-rotunjire/Rotunjire.svelte';
+import Detectiv from '../../../labs/detectiv/Detectiv.svelte';
+import { findLesson, lessonPaths } from '../../../shared/curriculum';
+import { withBase } from '../../../shared/paths';
+import { plain } from '../../../ui/rich';
+
+export const getStaticPaths = lessonPaths;
+
+const { chapter: chapterId, lesson: lessonId } = Astro.params as { chapter: string; lesson: string };
+const { chapter, lesson, index, next } = findLesson(chapterId, lessonId);
+const entry = await getEntry('learn', `${chapter.id}/${lesson.id}`);
+if (!entry) throw new Error(`Missing learn page: ${chapter.id}/${lesson.id}`);
+const { Content } = await render(entry);
+const id = `${chapter.id}/${lesson.id}`;
+---
+
+<Base title={plain(lesson.title)} description={plain(lesson.blurb)}>
+  <div class="container container--wide">
+    <LessonNav chapter={chapter} lesson={lesson} index={index} current="lesson" />
+    <p class="lead"><Rich text={lesson.lead} /></p>
+
+    {id === 'numere-naturale/clase' && <Clase client:load />}
+    {id === 'numere-naturale/forma-generala' && <FormaGenerala client:load />}
+    {id === 'numere-naturale/axa' && <Axa client:load />}
+    {id === 'numere-naturale/comparare-rotunjire' && <Rotunjire client:load />}
+    {id === 'numere-naturale/detectiv' && <Detectiv client:load />}
+
+    <section class="learn" aria-labelledby="teorie">
+      <h2 id="teorie" class="learn__title">Teorie</h2>
+      <article class="prose">
+        <Content />
+      </article>
+      <div class="next">
+        <a class="button" href={withBase(`${id}/quiz`)}>Fă testul →</a>
+        {
+          next && (
+            <a class="button button--secondary" href={withBase(`${chapter.id}/${next.id}`)}>
+              Lecția următoare: <Rich text={next.title} /> →
+            </a>
+          )
+        }
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .lead {
+    margin-top: calc(-1 * var(--space-2));
+    color: var(--ink-2);
+    max-width: 60rem;
+  }
+
+  .learn {
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+    border-radius: var(--radius);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow);
+  }
+
+  .learn__title {
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--brand);
+  }
+
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+</style>

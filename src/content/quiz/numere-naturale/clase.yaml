@@ -1,0 +1,36 @@
+questions:
+  - q: "Câte cifre folosim ca să scriem toate numerele?"
+    options: ["9", "10", "100", "oricâte"]
+    answer: 1
+    why: "Cifrele sunt 0, 1, 2, 3, 4, 5, 6, 7, 8, 9: zece simboluri. Cu ele scriem orice număr, oricât de mare."
+    stars: 1
+  - q: "Care număr este par?"
+    options: ["10 001", "99 999", "4 563", "98 750"]
+    answer: 3
+    why: "Un număr e par când ultima lui cifră e pară. 98 750 se termină cu 0, care e cifră pară."
+    stars: 1
+  - q: "Ce valoare are cifra 4 în numărul 1 249 386 507?"
+    options: ["4", "40 000", "4 000 000", "40 000 000"]
+    answer: 3
+    why: "Cifra 4 este în clasa milioanelor, pe locul zecilor: 4 zeci de milioane = 40 000 000. Numără de la dreapta: 507 sunt unitățile, 386 miile, 249 milioanele."
+    stars: 2
+  - q: "Cum se scrie cu cifre „șapte sute trei milioane patru sute de mii o sută douăzeci și patru”?"
+    options: ["7 034 124", "703 400 124", "703 004 124", "73 400 124"]
+    answer: 1
+    why: "Clasă cu clasă: milioane 703, mii 400, unități 124. Fiecare clasă are trei locuri, iar unde nu se spune nimic punem 0."
+    stars: 2
+  - q: "Cum se citește 20 019?"
+    options: ["douăzeci de mii nouăsprezece", "două mii nouăsprezece", "douăzeci de mii o sută nouăsprezece", "două sute de mii nouăsprezece"]
+    answer: 0
+    why: "Clasa miilor are 20, clasa unităților 019. Se citește „douăzeci de mii nouăsprezece”."
+    stars: 2
+  - q: "Câte numere naturale de trei cifre există?"
+    options: ["999", "1000", "900", "899"]
+    answer: 2
+    why: "De la 100 la 999. Dintre primele 999 de numere nenule (1…999) le scoatem pe cele 99 care au una sau două cifre: 999 − 99 = 900."
+    stars: 3
+bonus:
+  - q: "Scrie cel mai mare și cel mai mic număr de 5 cifre, apoi cel mai mic număr de 5 cifre diferite."
+    a: "Cel mai mare: 99 999. Cel mai mic: 10 000. Cel mai mic cu cifre diferite: 10 234 (prima cifră nu poate fi 0, apoi punem cifrele cele mai mici rămase)."
+  - q: "Câte cifre sunt necesare pentru a scrie toate numerele de la 1 la 100?"
+    a: "1–9: 9 numere × 1 cifră = 9. 10–99: 90 de numere × 2 cifre = 180. 100: 3 cifre. Total: 9 + 180 + 3 = 192 de cifre."

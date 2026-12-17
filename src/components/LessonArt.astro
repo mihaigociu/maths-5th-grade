@@ -1,0 +1,113 @@
+---
+// Small drawing on each lesson card.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const U = '#d9480f';
+const Z = '#2b8a3e';
+const S = '#1864ab';
+const M = '#9c36b5';
+const font = 'font-family="Atkinson Hyperlegible, sans-serif" font-weight="700"';
+---
+
+<svg viewBox="0 0 320 160" aria-hidden="true">
+  <rect width="320" height="160" fill="#f5f6fd" />
+  {
+    id === 'clase' && (
+      <g set:html={`
+        <rect x="24" y="34" width="272" height="30" rx="6" fill="#fff" stroke="#ddd"/>
+        ${['miliarde', 'milioane', 'mii', 'unități']
+          .map((c, k) => `<text x="${58 + k * 68}" y="54" text-anchor="middle" font-size="13" fill="${k === 2 ? M : '#555'}" ${font}>${c}</text>`)
+          .join('')}
+        ${'1241234567'
+          .padStart(12, ' ')
+          .split('')
+          .map((d, k) => {
+            const col = [S, Z, U][k % 3];
+            return d === ' ' ? '' : `<text x="${35 + k * 22.7}" y="112" text-anchor="middle" font-size="30" fill="${col}" ${font}>${d}</text>`;
+          })
+          .join('')}
+        ${[1, 2, 3].map((k) => `<line x1="${24 + k * 68}" y1="34" x2="${24 + k * 68}" y2="126" stroke="#bbb" stroke-width="2" stroke-dasharray="4 4"/>`).join('')}
+      `} />
+    )
+  }
+  {
+    id === 'forma-generala' && (
+      <g>
+        {Array.from({ length: 3 }, (_, k) => (
+          <g transform={`translate(${22 + k * 8} ${28 + k * 8})`}>
+            <rect width="70" height="70" fill="#d0e3f7" stroke={S} stroke-width="2" />
+            <path d="M7 0V70M14 0V70M21 0V70M28 0V70M35 0V70M42 0V70M49 0V70M56 0V70M63 0V70M0 7H70M0 14H70M0 21H70M0 28H70M0 35H70M0 42H70M0 49H70M0 56H70M0 63H70" stroke={S} stroke-width="0.6" opacity="0.5" />
+          </g>
+        ))}
+        {Array.from({ length: 4 }, (_, k) => (
+          <rect x={140 + k * 14} y="38" width="9" height="76" rx="2" fill="#c9ecd1" stroke={Z} stroke-width="2" />
+        ))}
+        {Array.from({ length: 5 }, (_, k) => (
+          <rect x={214 + (k % 3) * 16} y={70 + Math.floor(k / 3) * 16} width="11" height="11" rx="2" fill="#ffd8c2" stroke={U} stroke-width="2" />
+        ))}
+        <text x="160" y="146" text-anchor="middle" font-size="22" set:html={`<tspan fill="${S}">300</tspan> + <tspan fill="${Z}">40</tspan> + <tspan fill="${U}">5</tspan> = 345`} {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }} />
+      </g>
+    )
+  }
+  {
+    id === 'axa' && (
+      <g stroke-linecap="round">
+        <line x1="20" y1="100" x2="300" y2="100" stroke="#333" stroke-width="3" />
+        <path d="M290 92 L302 100 L290 108" fill="none" stroke="#333" stroke-width="3" />
+        {Array.from({ length: 11 }, (_, k) => (
+          <g>
+            <line x1={30 + k * 25} y1="92" x2={30 + k * 25} y2="108" stroke="#333" stroke-width="2" />
+            <text x={30 + k * 25} y="130" text-anchor="middle" font-size="15" fill="#555" {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif' }}>{k}</text>
+          </g>
+        ))}
+        <path d="M130 88 Q142 60 155 88" fill="none" stroke={Z} stroke-width="3" />
+        <path d="M155 88 Q167 60 180 88" fill="none" stroke={U} stroke-width="3" />
+        <circle cx="155" cy="100" r="9" fill={Z} />
+        <circle cx="130" cy="100" r="6" fill="#fff" stroke={Z} stroke-width="3" />
+        <circle cx="180" cy="100" r="6" fill="#fff" stroke={U} stroke-width="3" />
+        <text x="155" y="48" text-anchor="middle" font-size="18" fill={Z} {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }}>A(5)</text>
+      </g>
+    )
+  }
+  {
+    id === 'comparare-rotunjire' && (
+      <g {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }}>
+        <line x1="40" y1="110" x2="280" y2="110" stroke="#333" stroke-width="3" />
+        <line x1="40" y1="98" x2="40" y2="122" stroke="#333" stroke-width="3" />
+        <line x1="280" y1="98" x2="280" y2="122" stroke="#333" stroke-width="3" />
+        <line x1="160" y1="102" x2="160" y2="118" stroke="#999" stroke-width="2" stroke-dasharray="3 3" />
+        <text x="40" y="146" text-anchor="middle" font-size="17" fill={S}>5400</text>
+        <text x="280" y="146" text-anchor="middle" font-size="17" fill="#888">5500</text>
+        <circle cx="146" cy="110" r="9" fill={U} />
+        <text x="146" y="80" text-anchor="middle" font-size="22" fill={U}>5449</text>
+        <path d="M134 60 Q90 30 48 92" fill="none" stroke={S} stroke-width="3" stroke-dasharray="6 5" />
+        <path d="M44 82 L48 94 L58 86" fill="none" stroke={S} stroke-width="3" />
+        <text x="236" y="56" text-anchor="middle" font-size="34" fill="#555">&lt; &gt;</text>
+      </g>
+    )
+  }
+  {
+    id === 'detectiv' && (
+      <g {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }}>
+        {['7', '1', '?', '8', '?'].map((d, k) => (
+          <g>
+            <rect x={38 + k * 50} y="40" width="42" height="56" rx="8" fill={d === '?' ? '#fff0f6' : '#fff'} stroke={d === '?' ? '#c2255c' : '#bbb'} stroke-width="3" stroke-dasharray={d === '?' ? '6 4' : undefined} />
+            <text x={59 + k * 50} y="80" text-anchor="middle" font-size="30" fill={d === '?' ? '#c2255c' : '#333'}>{d}</text>
+          </g>
+        ))}
+        <text x="160" y="132" text-anchor="middle" font-size="17" fill="#555">par · b = 3 · a</text>
+        <circle cx="262" cy="128" r="14" fill="none" stroke="#333" stroke-width="4" />
+        <line x1="272" y1="138" x2="288" y2="152" stroke="#333" stroke-width="6" stroke-linecap="round" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: auto;
+  }
+</style>
