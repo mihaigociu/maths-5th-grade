@@ -103,6 +103,106 @@ const font = 'font-family="Atkinson Hyperlegible, sans-serif" font-weight="700"'
       </g>
     )
   }
+  {
+    id === 'proprietati' && (
+      <g {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }}>
+        {[
+          [24, 30, '#2b8a3e'],
+          [79, 98, '#3d44c8'],
+          [126, 166, '#2b8a3e'],
+          [71, 234, '#3d44c8'],
+        ].map(([v, x, c]) => (
+          <g>
+            <rect x={x as number} y="34" width="56" height="44" rx="8" fill="#fff" stroke={c as string} stroke-width="3" />
+            <text x={(x as number) + 28} y="64" text-anchor="middle" font-size="20" fill="#333">{v}</text>
+          </g>
+        ))}
+        <path d="M58 82 Q126 124 194 82" fill="none" stroke="#2b8a3e" stroke-width="3" />
+        <path d="M126 82 Q194 112 262 82" fill="none" stroke="#3d44c8" stroke-width="3" />
+        <text x="160" y="146" text-anchor="middle" font-size="20" fill="#333" set:html={`<tspan fill="#2b8a3e">150</tspan> + <tspan fill="#3d44c8">150</tspan> = 300`} />
+      </g>
+    )
+  }
+  {
+    id === 'scaderea' && (
+      <g {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }}>
+        <rect x="30" y="30" width="260" height="40" rx="8" fill="#dfe1fb" stroke="#3d44c8" stroke-width="3" />
+        <text x="160" y="57" text-anchor="middle" font-size="20" fill="#3d44c8">100</text>
+        <rect x="30" y="86" width="52" height="40" rx="8" fill="#fbdde8" stroke="#c2255c" stroke-width="3" />
+        <text x="56" y="113" text-anchor="middle" font-size="20" fill="#c2255c">20</text>
+        <rect x="82" y="86" width="208" height="40" rx="8" fill="#d3eef1" stroke="#0c8599" stroke-width="3" />
+        <text x="186" y="113" text-anchor="middle" font-size="20" fill="#0c8599">80</text>
+        <text x="160" y="150" text-anchor="middle" font-size="15" fill="#555">proba: 20 + 80 = 100</text>
+      </g>
+    )
+  }
+  {
+    id === 'paranteze' && (
+      <g {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }}>
+        <text x="160" y="66" text-anchor="middle" font-size="30" fill="#333" set:html={`100 <tspan fill="#555">−</tspan> <tspan fill="#e8590c">(</tspan>43 − 19<tspan fill="#e8590c">)</tspan>`} />
+        <text x="160" y="118" text-anchor="middle" font-size="30" fill="#333" set:html={`= 100 − 43 <tspan fill="#2b8a3e">+</tspan> 19`} />
+        <circle cx="226" cy="108" r="17" fill="none" stroke="#2b8a3e" stroke-width="3" />
+      </g>
+    )
+  }
+  {
+    id === 'cifre-ascunse' && (
+      <g {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }} font-size="26" text-anchor="end">
+        <text x="150" y="50" fill="#333" set:html={`3<tspan fill="#c2255c" font-style="italic">a</tspan>6<tspan fill="#c2255c" font-style="italic">b</tspan>`} />
+        <text x="150" y="82" fill="#333" set:html={`<tspan fill="#555">+ </tspan>48<tspan fill="#c2255c" font-style="italic">bb</tspan>`} />
+        <line x1="70" y1="92" x2="156" y2="92" stroke="#333" stroke-width="3" />
+        <text x="150" y="122" fill="#333" set:html={`7<tspan fill="#c2255c" font-style="italic">b</tspan>68`} />
+        {[10, 3, 8, 5, 7, 9, 6, 11, 4].map((v, k) => (
+          <g>
+            <rect x={190 + (k % 3) * 36} y={30 + Math.floor(k / 3) * 36} width="34" height="34" rx="4" fill={k === 4 ? '#fff0f6' : '#fff'} stroke="#888" stroke-width="2" />
+            <text x={207 + (k % 3) * 36} y={54 + Math.floor(k / 3) * 36} text-anchor="middle" font-size="17" fill={k === 4 ? '#c2255c' : '#333'}>{v}</text>
+          </g>
+        ))}
+        <text x="244" y="160" text-anchor="middle" font-size="14" fill="#555">= 21</text>
+      </g>
+    )
+  }
+  {
+    id === 'suma-1-n' && (
+      <g>
+        {Array.from({ length: 6 }, (_, k) =>
+          Array.from({ length: 7 }, (_, j) => (
+            <rect x={100 + k * 20} y={140 - (j + 1) * 18} width="18" height="16" rx="2" fill={j <= k ? '#fde0cf' : '#d0e3f7'} stroke={j <= k ? '#e8590c' : '#1864ab'} stroke-width="1.5" />
+          )),
+        )}
+        <text x="160" y="156" text-anchor="middle" font-size="13" fill="#555" {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }}>6 · 7 : 2 = 21</text>
+      </g>
+    )
+  }
+  {
+    id === 'de-la-a-la-b' && (
+      <g>
+        {Array.from({ length: 10 }, (_, k) =>
+          Array.from({ length: k + 1 }, (_, j) => (
+            <rect x={60 + k * 20} y={138 - (j + 1) * 11} width="18" height="9" rx="2" fill={k < 4 ? '#f1f3f5' : '#d0e3f7'} stroke={k < 4 ? '#adb5bd' : '#1864ab'} stroke-width="1.5" />
+          )),
+        )}
+        <line x1="139" y1="20" x2="139" y2="144" stroke="#c82828" stroke-width="3" stroke-dasharray="6 5" />
+        <text x="100" y="40" text-anchor="middle" font-size="16" fill="#868e96" {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }}>− S₄</text>
+      </g>
+    )
+  }
+  {
+    id === 'sume-cu-pas' && (
+      <g {...{ 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700 }}>
+        <line x1="20" y1="104" x2="300" y2="104" stroke="#8d8c87" stroke-width="3" />
+        {[0, 1, 2, 3, 4, 5].map((k) => (
+          <g>
+            {k > 0 && <path d={`M${40 + (k - 1) * 48} 98 Q${64 + (k - 1) * 48} 64 ${40 + k * 48} 98`} fill="none" stroke="#5f3dc4" stroke-width="2.5" />}
+            <circle cx={40 + k * 48} cy="104" r="7" fill={k === 0 ? '#5f3dc4' : '#fff'} stroke="#5f3dc4" stroke-width="3" />
+            <text x={40 + k * 48} y="132" text-anchor="middle" font-size="15" fill="#555">{3 + 4 * k}</text>
+          </g>
+        ))}
+        <text x="88" y="66" text-anchor="middle" font-size="14" fill="#5f3dc4">+4</text>
+        <text x="160" y="36" text-anchor="middle" font-size="16" fill="#333">(u − p) : pas + 1</text>
+      </g>
+    )
+  }
 </svg>
 
 <style>

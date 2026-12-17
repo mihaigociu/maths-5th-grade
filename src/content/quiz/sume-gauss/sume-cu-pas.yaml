@@ -1,0 +1,36 @@
+questions:
+  - q: "Care este pasul în suma 3 + 7 + 11 + … + 103?"
+    options: ["3", "7", "4", "100"]
+    answer: 2
+    why: "Fiecare termen crește cu 4: 7 − 3 = 4, 11 − 7 = 4."
+    stars: 1
+  - q: "Câți termeni are 1 + 3 + 5 + … + 99?"
+    options: ["49", "50", "99", "51"]
+    answer: 1
+    why: "(99 − 1) : 2 + 1 = 49 + 1 = 50. Sunt 49 de salturi și 50 de termeni."
+    stars: 1
+  - q: "Cât este 1 + 3 + 5 + … + 99?"
+    options: ["5000", "2550", "2450", "2500"]
+    answer: 3
+    why: "50 de termeni, fiecare pereche primul + ultimul dă 100: S = 50 · 100 : 2 = 2500."
+    stars: 2
+  - q: "Câți termeni are 3 + 7 + 11 + … + 103?"
+    options: ["26", "25", "100", "27"]
+    answer: 0
+    why: "(103 − 3) : 4 + 1 = 25 + 1 = 26."
+    stars: 2
+  - q: "Cât este (2 + 4 + … + 100) − (1 + 3 + … + 99)?"
+    options: ["1", "100", "50", "2550"]
+    answer: 2
+    why: "Ambele au 50 de termeni. Împerechezi: (2 − 1) + (4 − 3) + … + (100 − 99) = 50 de 1, adică 50."
+    stars: 3
+  - q: "S = 3 + 7 + … + 103 și A = 1 + 5 + … + 101. Cât este S − A?"
+    options: ["2", "26", "104", "52"]
+    answer: 3
+    why: "Ambele au 26 de termeni, iar fiecare termen din S este cu 2 mai mare decât perechea lui din A. S − A = 26 · 2 = 52."
+    stars: 3
+bonus:
+  - q: "Calculează 3 + 7 + 11 + … + 103 (exercițiu din caiet)."
+    a: "26 de termeni, 2 · S = 26 · 106, S = 26 · 53 = 1378."
+  - q: "Calculează 5 + 10 + 15 + … + 100."
+    a: "(100 − 5) : 5 + 1 = 20 de termeni. S = 20 · 105 : 2 = 1050. Sau: 5 · (1 + 2 + … + 20) = 5 · 210 = 1050."

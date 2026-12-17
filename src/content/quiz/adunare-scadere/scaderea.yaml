@@ -1,0 +1,36 @@
+questions:
+  - q: "În 100 − 20 = 80, cum se numește 20?"
+    options: ["descăzut", "diferență", "scăzător", "termen"]
+    answer: 2
+    why: "Descăzut − scăzător = diferență. 100 este descăzutul, 20 este scăzătorul, 80 este diferența."
+    stars: 1
+  - q: "Care este proba scăderii 100 − 20 = 80?"
+    options: ["80 + 20 = 100", "100 + 20 = 120", "80 − 20 = 60", "100 − 80 = 80"]
+    answer: 0
+    why: "Proba: scăzător + diferență = descăzut. 20 + 80 = 100 ✓"
+    stars: 1
+  - q: "Află numărul lipsă: ? − 17 = 25"
+    options: ["8", "32", "42", "52"]
+    answer: 2
+    why: "Lipsește descăzutul, adică bara întreagă. Îl afli adunând: 17 + 25 = 42."
+    stars: 2
+  - q: "Află numărul lipsă: 84 − ? = 30"
+    options: ["114", "44", "64", "54"]
+    answer: 3
+    why: "Lipsește scăzătorul, o bucată din bară. Scazi cealaltă bucată din tot: 84 − 30 = 54. Proba: 54 + 30 = 84 ✓"
+    stars: 2
+  - q: "Care scădere NU se poate face cu numere naturale?"
+    options: ["7 − 7", "7 − 0", "0 − 7", "70 − 7"]
+    answer: 2
+    why: "În ℕ, descăzutul trebuie să fie mai mare sau egal cu scăzătorul. 0 este mai mic decât 7."
+    stars: 2
+  - q: "{abc} − {xy} = 989. Cât este {abc}?"
+    options: ["989", "999", "998", "990"]
+    answer: 1
+    why: "Pentru o diferență atât de mare, {abc} trebuie să fie cât mai mare și {xy} cât mai mic. Cel mai mic număr de două cifre este 10, deci {abc} = 989 + 10 = 999, care chiar este cel mai mare număr de trei cifre."
+    stars: 3
+bonus:
+  - q: "Suma dintre descăzut, scăzător și diferență este 200. Cât este descăzutul?"
+    a: "Scăzătorul + diferența = descăzutul. Deci suma celor trei este de două ori descăzutul: 2 · D = 200, D = 100."
+  - q: "Cât este cea mai mare diferență dintre un număr de trei cifre și un număr de două cifre?"
+    a: "999 − 10 = 989 (problemă din caiet)."

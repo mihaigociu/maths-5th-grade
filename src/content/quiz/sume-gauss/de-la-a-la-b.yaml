@@ -1,0 +1,36 @@
+questions:
+  - q: "10 + 11 + … + 49 este egal cu:"
+    options: ["S₄₉ − S₁₀", "S₄₉ − S₉", "S₄₉ + S₉", "S₄₀"]
+    answer: 1
+    why: "Adaugi 1 + 2 + … + 9 ca să ai S₄₉, apoi îi scazi la loc. Se scade S₉, nu S₁₀: 10 face parte din sumă."
+    stars: 1
+  - q: "Cât este 2 + 3 + … + 29?"
+    options: ["435", "433", "434", "406"]
+    answer: 2
+    why: "Lipsește doar 1 din S₂₉. S₂₉ = 29 · 30 : 2 = 435, deci suma este 435 − 1 = 434."
+    stars: 2
+  - q: "Câți termeni are suma 10 + 11 + … + 49?"
+    options: ["39", "41", "49", "40"]
+    answer: 3
+    why: "De la 10 la 49 sunt 49 − 10 + 1 = 40 de numere. Fără „+ 1” ai pierde un termen."
+    stars: 2
+  - q: "Cât este 10 + 11 + … + 49?"
+    options: ["1180", "1225", "1170", "1135"]
+    answer: 0
+    why: "S₄₉ − S₉ = 1225 − 45 = 1180. Verificare: (10 + 49) · 40 : 2 = 59 · 20 = 1180 ✓"
+    stars: 2
+  - q: "Cât este 8 + 9 + … + 39?"
+    options: ["780", "752", "744", "760"]
+    answer: 1
+    why: "S₃₉ − S₇ = 39 · 40 : 2 − 7 · 8 : 2 = 780 − 28 = 752."
+    stars: 3
+  - q: "Cât este 101 + 102 + … + 199?"
+    options: ["19 900", "14 950", "14 850", "15 000"]
+    answer: 2
+    why: "S₁₉₉ − S₁₀₀ = 199 · 100 − 5050 = 19 900 − 5050 = 14 850."
+    stars: 3
+bonus:
+  - q: "Calculează 7 + 8 + … + 69 (corectarea din caiet)."
+    a: "S₆₉ − S₆ = 69 · 35 − 21 = 2415 − 21 = 2394. Atenție: S₆ = 6 · 7 : 2 = 21."
+  - q: "Calculează 51 + 52 + … + 100 în două feluri."
+    a: "S₁₀₀ − S₅₀ = 5050 − 1275 = 3775. Sau: 50 de termeni, (51 + 100) · 50 : 2 = 151 · 25 = 3775."

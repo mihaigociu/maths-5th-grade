@@ -8,6 +8,13 @@ import FormaGenerala from '../../../labs/forma-generala/FormaGenerala.svelte';
 import Axa from '../../../labs/axa/Axa.svelte';
 import Rotunjire from '../../../labs/comparare-rotunjire/Rotunjire.svelte';
 import Detectiv from '../../../labs/detectiv/Detectiv.svelte';
+import Proprietati from '../../../labs/proprietati/Proprietati.svelte';
+import Scaderea from '../../../labs/scaderea/Scaderea.svelte';
+import Paranteze from '../../../labs/paranteze/Paranteze.svelte';
+import CifreAscunse from '../../../labs/cifre-ascunse/CifreAscunse.svelte';
+import Suma1N from '../../../labs/suma-1-n/Suma1N.svelte';
+import DeLaALaB from '../../../labs/de-la-a-la-b/DeLaALaB.svelte';
+import SumeCuPas from '../../../labs/sume-cu-pas/SumeCuPas.svelte';
 import { findLesson, lessonPaths } from '../../../shared/curriculum';
 import { withBase } from '../../../shared/paths';
 import { plain } from '../../../ui/rich';
@@ -32,6 +39,13 @@ const id = `${chapter.id}/${lesson.id}`;
     {id === 'numere-naturale/axa' && <Axa client:load />}
     {id === 'numere-naturale/comparare-rotunjire' && <Rotunjire client:load />}
     {id === 'numere-naturale/detectiv' && <Detectiv client:load />}
+    {id === 'adunare-scadere/proprietati' && <Proprietati client:load />}
+    {id === 'adunare-scadere/scaderea' && <Scaderea client:load />}
+    {id === 'adunare-scadere/paranteze' && <Paranteze client:load />}
+    {id === 'adunare-scadere/cifre-ascunse' && <CifreAscunse client:load />}
+    {id === 'sume-gauss/suma-1-n' && <Suma1N client:load />}
+    {id === 'sume-gauss/de-la-a-la-b' && <DeLaALaB client:load />}
+    {id === 'sume-gauss/sume-cu-pas' && <SumeCuPas client:load />}
 
     <section class="learn" aria-labelledby="teorie">
       <h2 id="teorie" class="learn__title">Teorie</h2>

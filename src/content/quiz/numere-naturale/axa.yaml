@@ -30,7 +30,7 @@ questions:
     why: "Dacă cel din mijloc este n, numerele sunt n − 1, n, n + 1, iar suma lor este 3 · n. 3 · n = 33, deci n = 11: 10 + 11 + 12 = 33."
     stars: 3
 bonus:
-  - q: "Reprezintă pe axă numerele 7, 8, 10, 13, 17, 20 (exercițiul 6 din caiet). Care sunt mai apropiate între ele: 7 și 8 sau 17 și 20?"
+  - q: "Reprezintă pe axă numerele 7, 8, 10, 13, 17, 20 (exercițiu din caiet). Care sunt mai apropiate între ele: 7 și 8 sau 17 și 20?"
     a: "7 și 8 sunt consecutive, la o unitate de măsură distanță. Între 17 și 20 sunt 3 unități. Distanța pe axă dintre două numere este diferența lor."
   - q: "Ce număr este la jumătatea drumului dintre A(4) și B(18)?"
     a: "Distanța AB este 18 − 4 = 14 unități. Jumătate înseamnă 7 unități de la A: 4 + 7 = 11."

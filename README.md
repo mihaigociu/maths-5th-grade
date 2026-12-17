@@ -14,7 +14,14 @@ Teoria și exercițiile urmează caietul de la clasă. Capitolele se adaugă pe 
 | | Șirul numerelor și axa | ℕ / ℕ*, predecesor, succesor, consecutive; pune A(2), B(4)… pe axă; citește coordonata cu u.m. ≠ 1 |
 | | Comparare, rotunjire | rotunjire pe axă (la zeci, sute, mii), compară <, =, >, ordonează |
 | | Detectiv de cifre | problemele din caiet ({abcde} cu produsul cifrelor 21, {71a8b}…) cu verificare: „corect, dar există unul mai mare” |
-| 2. Puteri · 3. Sume Gauss · 4. Falsa ipoteză | în curând | |
+| 2. Adunarea și scăderea | Proprietățile adunării | atingi două numere ca să le aduni, în orice ordine; perechile care dau numere rotunde (24 + 126) |
+| | Scăderea și proba | bara descăzutului ruptă în scăzător + diferență; află numărul lipsă |
+| | Paranteze și semne | alegi operația care urmează (întâi parantezele, apoi de la stânga la dreapta); desfaci parantezele după minus |
+| | Cifre ascunse, pătrat magic | {3a6b} + {48bb} = {7b68} pe coloane, cu transport și împrumut; pătratul magic cu suma 21 |
+| 3. Sume Gauss | Suma 1 + 2 + … + n | două scări fac un dreptunghi n × (n + 1); suma scrisă de două ori; exerciții cu S₃₀, S₂₀₀₀… |
+| | Sume care nu încep de la 1 | S_b − S_(a−1), cu bucata tăiată desenată; prinde greșeala „am scăzut S₁₀ în loc de S₉” |
+| | Sume cu pas | salturi pe axă, nr. termeni = (u − p) : pas + 1, primul + ultimul |
+| 4. Puteri · 5. Falsa ipoteză | în curând | |
 
 Fiecare lecție are partea interactivă, teoria (Markdown) și un test de 6 întrebări cu probleme bonus.
 

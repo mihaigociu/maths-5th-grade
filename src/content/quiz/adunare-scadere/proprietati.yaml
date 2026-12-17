@@ -1,0 +1,36 @@
+questions:
+  - q: "Ce proprietate folosești când scrii 79 + 24 = 24 + 79?"
+    options: ["asociativitatea", "comutativitatea", "elementul neutru", "proba"]
+    answer: 1
+    why: "Ai schimbat ordinea termenilor, iar suma a rămas aceeași. Aceasta este comutativitatea: a + b = b + a."
+    stars: 1
+  - q: "Cât este 2026 + 0?"
+    options: ["0", "2026", "20260", "2027"]
+    answer: 1
+    why: "0 este elementul neutru al adunării: a + 0 = a. Adunarea cu 0 nu schimbă numărul."
+    stars: 1
+  - q: "Care grupare face calculul 24 + 79 + 126 + 71 cel mai ușor?"
+    options: ["(24 + 79) + (126 + 71)", "(24 + 71) + (79 + 126)", "(24 + 126) + (79 + 71)", "24 + (79 + 126) + 71"]
+    answer: 2
+    why: "24 + 126 = 150 și 79 + 71 = 150: ambele perechi dau numere rotunde, pentru că 4 + 6 = 10 și 9 + 1 = 10. Totalul: 300."
+    stars: 2
+  - q: "Ce spune asociativitatea adunării?"
+    options: ["(a + b) + c = a + (b + c)", "a + b = b + a", "a + 0 = a", "a − b = b − a"]
+    answer: 0
+    why: "Asociativitatea înseamnă că poți grupa termenii cum vrei: (a + b) + c = a + (b + c). Rezultatul este același."
+    stars: 2
+  - q: "Cât este 37 + 45 + 63 + 55?"
+    options: ["190", "195", "210", "200"]
+    answer: 3
+    why: "Grupezi: (37 + 63) + (45 + 55) = 100 + 100 = 200."
+    stars: 2
+  - q: "Care dintre egalitățile de mai jos este FALSĂ?"
+    options: ["15 + 8 = 8 + 15", "(9 + 6) + 4 = 9 + (6 + 4)", "20 − 5 = 5 − 20", "0 + 33 = 33"]
+    answer: 2
+    why: "Scăderea nu este comutativă. 20 − 5 = 15, dar 5 − 20 nu se poate calcula cu numere naturale."
+    stars: 3
+bonus:
+  - q: "Calculează rapid: 24 + 79 + 126 + 71 + 150 (exercițiul din caiet)."
+    a: "(24 + 126) + (79 + 71) + 150 = 150 + 150 + 150 = 450."
+  - q: "Calculează rapid: 198 + 47 + 2 + 53 + 300."
+    a: "(198 + 2) + (47 + 53) + 300 = 200 + 100 + 300 = 600."

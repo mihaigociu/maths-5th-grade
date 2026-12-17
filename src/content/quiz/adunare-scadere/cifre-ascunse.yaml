@@ -1,0 +1,36 @@
+questions:
+  - q: "La o adunare cu cifre ascunse, cu ce coloană începi?"
+    options: ["coloana din stânga", "coloana unităților", "coloana cu cele mai multe litere", "nu contează"]
+    answer: 1
+    why: "Adunarea în coloană merge de la dreapta la stânga, iar transportul trece spre stânga. Unitățile nu primesc nimic de la alte coloane, deci de acolo începi."
+    stars: 1
+  - q: "b + b se termină în 8. Ce valori poate avea cifra b?"
+    options: ["doar 4", "doar 9", "4 sau 9", "8"]
+    answer: 2
+    why: "b + b = 8 dă b = 4, iar b + b = 18 dă b = 9. Trebuie verificate amândouă."
+    stars: 2
+  - q: "{a5} + {3b} = 82. Cât sunt a și b?"
+    options: ["a = 4, b = 7", "a = 5, b = 7", "a = 4, b = 3", "a = 3, b = 7"]
+    answer: 0
+    why: "Unitățile: 5 + b se termină în 2, deci 5 + b = 12, b = 7, și ții 1. Zecile: a + 3 + 1 = 8, a = 4. Verificare: 45 + 37 = 82 ✓"
+    stars: 2
+  - q: "{3a6b} + {48bb} = {7b68}. Cât sunt a și b?"
+    options: ["a = 1, b = 4", "a = 9, b = 0", "a = 0, b = 4", "a = 0, b = 9"]
+    answer: 3
+    why: "b + b se termină în 8 → b = 4 sau 9. Zecile: 6 + b + transport se termină în 6, merge doar cu b = 9 (6 + 9 + 1 = 16). Sutele: a + 8 + 1 se termină în 9 → a = 0. Verificare: 3069 + 4899 = 7968 ✓"
+    stars: 3
+  - q: "Într-un pătrat magic cu suma 21, o linie este 10, 3, ?. Ce număr lipsește?"
+    options: ["7", "8", "11", "13"]
+    answer: 1
+    why: "10 + 3 + ? = 21, deci ? = 21 − 13 = 8."
+    stars: 1
+  - q: "Într-un pătrat magic 3 × 3 cu suma 21, prima linie este 10, 3, 8, iar coloana din mijloc este 3, ?, 11. Ce e în centru?"
+    options: ["5", "8", "6", "7"]
+    answer: 3
+    why: "Coloana din mijloc: 3 + ? + 11 = 21, deci ? = 21 − 14 = 7."
+    stars: 2
+bonus:
+  - q: "{4a7} + {b38} = 1005. Află a și b."
+    a: "Unitățile: 7 + 8 = 15, scrii 5, ții 1. Zecile: a + 3 + 1 se termină în 0, deci a = 6 și ții 1. Sutele: 4 + b + 1 = 10, b = 5. Verificare: 467 + 538 = 1005 ✓"
+  - q: "Completează pătratul magic din caiet (suma 21): a, 3, 8 / 5, b, c / d, 11, e."
+    a: "a = 10, b = 7, d = 6, e = 4, c = 9. Diagonalele: 10 + 7 + 4 = 21 și 8 + 7 + 6 = 21 ✓"
