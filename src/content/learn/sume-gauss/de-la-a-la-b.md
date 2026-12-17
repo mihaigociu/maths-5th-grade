@@ -25,8 +25,6 @@ Scazi suma **până la numărul de dinaintea primului termen**. La 10 + … + 49
 - 7 + 8 + … + 69 = S<sub>69</sub> − S<sub>6</sub> = 69 · 35 − 21 = 2415 − 21 = **2394**
 - 101 + 102 + … + 199 = S<sub>199</sub> − S<sub>100</sub> = 199 · 100 − 50 · 101 = 19 900 − 5050 = **14 850**
 
-La 7 + … + 69, în caiet scrie „− 28”, dar S<sub>6</sub> = 6 · 7 : 2 = 21. Rezultatul 2394 din caiet este corect, deci a fost doar o scăpare la scris.
-
 ## A doua metodă: primul + ultimul
 
 Împerechezi primul termen cu ultimul, al doilea cu penultimul… Fiecare pereche dă aceeași sumă. Pentru 10 + … + 49 sunt 49 − 10 + 1 = 40 de termeni:
